@@ -11,13 +11,12 @@ return {
       dependencies = {
         "nvim-lua/plenary.nvim",
       },
-      -- build = "bundled_build.lua", -- Bundles `mcp-hub` binary along with the neovim plugin
-      -- config = function()
-      --   local mcphub = require("mcphub")
-      --   mcphub.setup({
-      --     use_bundled_binary = true, -- Use local `mcp-hub` binary
-      --   })
-      -- end,
+      build = "bundled_build.lua", -- Bundles `mcp-hub` binary along with the neovim plugin
+      config = function()
+        require("mcphub").setup({
+          use_bundled_binary = true, -- Use local `mcp-hub` binary
+        })
+      end,
     },
     -- {
     --   "Davidyz/VectorCode",
@@ -77,6 +76,18 @@ return {
             save_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "codecompanion", "sessions"),
           },
         },
+        cmd = {
+          adapter = {
+            name = 'docker_model_runner',
+            model = 'qwen3-coder',
+          },
+        },
+        inline = {
+          adapter = {
+            name = 'docker_model_runner',
+            model = 'qwen3-coder',
+          },
+        },
         background = {
           adapter = {
             name = "docker_model_runner",
@@ -104,7 +115,11 @@ return {
             show_presets = false,
           },
           claude_code = function()
-            return require("codecompanion.adapters").extend("claude_code", {})
+            return require("codecompanion.adapters").extend("claude_code", {
+              defaults = {
+                mcpServers = "inherit_from_config",
+              },
+            })
           end,
           codex = function()
             return require("codecompanion.adapters").extend("codex", {
@@ -149,6 +164,17 @@ return {
           },
         },
       },
+      skills = {
+        dirs = {
+          -- defaults, repeated in case setting `dirs` replaces them rather than merging
+          "~/.config/codecompanion/skills",
+          ".codecompanion/skills",
+          "~/.agents/skills",
+          "~/.claude/skills",
+          ".claude/skills",
+          "~/.claude/plugins/cache/orm-claude-dev-marketplace",
+        },
+      },
       extensions = {
         history = {
           enabled = true,
@@ -163,7 +189,7 @@ return {
           callback = "mcphub.extensions.codecompanion",
           opts = {
             show_result_in_chat = true, -- Show mcp tool results in chat
-            make_vars = true,           -- Convert resources to #variables
+            make_vars = false,           -- Convert resources to #variables
             make_slash_commands = true, -- Add prompts as /slash commands
           }
         },
