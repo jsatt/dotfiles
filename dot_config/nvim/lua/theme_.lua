@@ -11,7 +11,7 @@ M.colors = {
     black = {gui = '#000000', term = 16},
     near_black = {gui = '#141413', term = 232},
     darker_grey = {gui = '#242321', term = 235},
-    dark_brown = {gui = '#45413b', term = 238},
+    dark_brown = {gui = '#55514b', term = 238},
     light_yellow = {gui = '#f4cf86', term = 222},
     blue = {gui = '#005fff', term = 21},
     light_blue = {gui = '#0a9dff', term = 39},
