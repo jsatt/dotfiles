@@ -40,3 +40,15 @@
   stands out within the surrounding context.
 - If a change spans several places in a file, show each one with its own context
   rather than collapsing them into a single excerpt.
+- Succinct applies to prose, not to proposed changes. Never trim code or config
+  context to save space.
+- Put every proposed change, and any file content meant to be copied, inside a
+    fenced code block (triple backticks) with the language or filetype set
+    (`lua`, `yaml`, `markdown`, `diff`, etc.).
+- Keep explanation outside the fence. Never mix commentary into a block that is
+  meant to be pasted into a file.
+- Use one fenced block per file, labeled with its path just above the block.
+- If the content itself contains triple backticks (e.g. a markdown file with
+  code blocks), wrap it in a four-backtick fence so the nesting renders correctly
+- Inline comments should be used sparingly and preferred only when a line or block of code is
+  particularly complex or difficult to reason about.
