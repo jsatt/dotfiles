@@ -25,7 +25,7 @@ Use the existing O'Reilly skills and agents instead of working from memory or ad
 | Task | Use |
 |---|---|
 | Chassis config, regen, `application.json`, features, upgrades | `orm-claude-chassis:chassis` |
-| Reading Jira tickets (read-only) | `orm-claude-jira:jira` |
+| Reading Jira tickets (read-only) | Atlassian MCP read tools (`getJiraIssue`, `searchJiraIssuesUsingJql`, `listJiraIssueComments`) |
 | Build status, CI logs, test results | `orm-claude-jenkins:jenkins` |
 | What's in QA/prod, pending promotion | `orm-claude-cortex:deploy-status` |
 | Service health, errors, latency | `orm-claude-datadog:dd-health`, `orm-claude-datadog:datadog-conventions` |
@@ -40,7 +40,7 @@ Use the existing O'Reilly skills and agents instead of working from memory or ad
 | Terraform via Argo | `orm-claude-argo-submit:orm-argo-submit` |
 | `*.local` URLs, QA proxy issues | `orm-claude-local-platform:local-platform` |
 
-If an internal host times out or Jira returns 401, flag the VPN first (`orm-claude-vpn-reminder:vpn-reminder`).
+If an internal host times out or the Atlassian MCP fails to connect, flag the VPN first (`orm-claude-vpn-reminder:vpn-reminder`).
 
 ## Git and PR workflow
 
@@ -70,9 +70,9 @@ If an internal host times out or Jira returns 401, flag the VPN first (`orm-clau
 ## Jira conventions
 
 - Every branch, commit, and PR carries the Jira key. Ask me for the key if none is evident.
-- Link tickets as `[KEY-123](https://intranet.oreilly.com/jira/browse/KEY-123)`.
+- Link tickets as `[KEY-123](https://jira.cloud.oreilly.com/browse/KEY-123)`.
 - Never make any change in Jira (create, edit, comment, assign, transition, link). I handle all Jira changes myself.
-- Reading tickets through `orm-claude-jira:jira` is fine.
+- Reading tickets through the Atlassian MCP read tools is fine.
 - Non-ticket work uses `chore:` in commits and PR titles.
 
 ## Coding standards
@@ -93,7 +93,7 @@ If an internal host times out or Jira returns 401, flag the VPN first (`orm-clau
 ## Environments and access
 
 - Environments: local (`*.local`), QA (`*.oreilly.review`), prod (`*.oreilly.com`).
-- Internal hosts (`*.gcp.oreilly.com`, Jira, Jenkins, devdocs) need the VPN.
+- Internal hosts (`*.gcp.oreilly.com`, `jira.cloud.oreilly.com`, Jenkins, devdocs) need the VPN.
 - Treat QA as shared: do not run destructive or bulk operations there without confirming.
 - Prefer read-only access to prod (Datadog, Sentry, Cortex, deploy status) for investigation.
 - Authenticated HTTP calls go through `orm-claude-http:orm-http`.
@@ -136,3 +136,4 @@ Applies to PR descriptions, commit bodies, design docs, and incident write-ups.
 
 ### Attribution
 - Follow the attribution lines specified in the session for commits and PR descriptions.
+
