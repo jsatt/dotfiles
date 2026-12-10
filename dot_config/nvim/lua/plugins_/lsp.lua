@@ -199,6 +199,8 @@ return {
       },
       config = function()
         local null_ls = require('null-ls')
+        local remark_gfm = vim.fn.stdpath('data')
+          .. '/mason/packages/remark-cli/node_modules/remark-gfm/index.js'
         null_ls.setup({
           diagnostics_format = "#{s}: [#{c}] #{m} ",
           sources = {
@@ -211,7 +213,9 @@ return {
             null_ls.builtins.diagnostics.zsh,
 
             -- null_ls.builtins.formatting.isort,
-            null_ls.builtins.formatting.remark,
+            null_ls.builtins.formatting.remark.with({
+              extra_args = { "--use", remark_gfm, "--setting", 'bullet:"-"' },
+            }),
             null_ls.builtins.formatting.yamlfmt,
             -- null_ls.builtins.formatting.ktlint,
           }
@@ -233,6 +237,10 @@ return {
         providers = {
           "mason.providers.client",
           "mason.providers.registry-api"
+        },
+        registries = {
+          "lua:mason_registry_.index",
+          "github:mason-org/mason-registry",
         },
       },
       config = function(_, opts)
