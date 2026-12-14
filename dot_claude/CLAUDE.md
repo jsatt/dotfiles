@@ -57,5 +57,8 @@
 
 ## Skills
 
+- Before starting any task, check the available skills list and invoke every
+  skill whose description matches. Do this before exploring code, running
+  commands, or answering. Do not skip a skill because the task looks simple.
 - At the start of every session, invoke session-context to check for existing
   work before doing anything else, and keep it updated as work progresses.

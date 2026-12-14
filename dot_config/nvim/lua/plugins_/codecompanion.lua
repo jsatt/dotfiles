@@ -55,6 +55,7 @@ return {
   --   require("plugins_.utils.codecompanion.fidget-spinner"):init()
   -- end,
   config = function()
+    require('plugins_.utils.codecompanion.mcphub-shim').setup() -- compat for mcphub tools on codecompanion v20
     require('codecompanion').setup({
       display = {
         -- diff = {
@@ -67,6 +68,9 @@ return {
           input = {
             layout = "split",
             height = 8,
+          },
+          window = {
+            pertab = true, -- each tab keeps its own chat window
           },
         },
       },
@@ -247,6 +251,22 @@ return {
           chat = {
             enabled = function(chat) return chat.adapter.type == "http" end,
           },
+        },
+      },
+      prompt_library = {
+        ["Local Agent (qwen3.8)"] = {
+          interaction = "chat",
+          description = "Agentic chat on qwen3.8 with ~/.claude skills, auto-approved in cwd",
+          opts = {
+            adapter = {
+              name = "ollama",
+              model = "qwen3.8:latest",
+            },
+            approval_mode = "auto",
+          },
+          tools = { "agent", "web_search", "fetch_webpage" },
+          skills = { "claude-skills" },
+          rules = { "default" },
         },
       },
       skills = {
