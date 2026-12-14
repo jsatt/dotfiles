@@ -2,7 +2,7 @@ local lsp_configs = {
   bashls = {},
   cspell_ls = {
     cmd = { "cspell-lsp", "--stdio" },
-    filetypes = { 'text', 'comment', 'markdown', 'gitcommit', },
+    filetypes = { 'text', 'comment', 'markdown', 'gitcommit', 'codecompanion_chat_input'},
   },
   cssls = {},
   dockerls = {},

@@ -5,7 +5,22 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
     "nvim-treesitter/nvim-treesitter",
-    "ravitemer/codecompanion-history.nvim",
+    {
+      "ravitemer/codecompanion-history.nvim",
+      config = function()
+        -- Title generation picks the first user-role message without tag/reference/context_id,
+        -- which is the hidden rules (CLAUDE.md) message. Generate titles from visible messages only.
+        local TitleGenerator = require("codecompanion._extensions.history.title_generator")
+        local orig_generate = TitleGenerator.generate
+        TitleGenerator.generate = function(self, chat, callback, is_refresh)
+          local visible = vim.tbl_filter(function(msg)
+            return not (msg.opts and msg.opts.visible == false)
+          end, chat.messages or {})
+          local proxy = setmetatable({ messages = visible }, { __index = chat })
+          return orig_generate(self, proxy, callback, is_refresh)
+        end
+      end,
+    },
     {
       "ravitemer/mcphub.nvim",
       dependencies = {
@@ -75,23 +90,82 @@ return {
             continuous_save = true,
             save_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "codecompanion", "sessions"),
           },
+          opts = {
+            context_management = {
+              compaction = {
+                adapter = {
+                  name = 'ollama',
+                  model = 'qwen3.8:latest',
+                },
+              },
+            },
+          },
+          tools = {
+            ["read_file"] = {
+              opts = {
+                permissions = {
+                  always_allow = { "~/.claude/skills/**" },
+                },
+              },
+            },
+            ["run_command"] = {
+              opts = {
+                judge = true,
+                permissions = {
+                  always_allow = {
+                    "git",
+                    "ls",
+                    "pwd",
+                    "cat",
+                    "head",
+                    "tail",
+                    "wc",
+                    "grep",
+                    "rg",
+                  },
+                  always_confirm = {
+                    "git push --force",
+                    "git push -f",
+                    "git reset --hard",
+                    "git clean",
+                    "git checkout .",
+                    "git restore",
+                    "git branch -D",
+                    "git rebase",
+                    "git config",
+                  },
+                  always_deny = { "rm -rf *" },
+                },
+              },
+            },
+            ["web_search"] = {
+              opts = {
+                adapter = "duckduckgo",
+              },
+            },
+            ["fetch_webpage"] = {
+              opts = {
+                adapter = "markitdown",
+              },
+            },
+          },
         },
         cmd = {
           adapter = {
-            name = 'docker_model_runner',
-            model = 'qwen3-coder',
+            name = 'ollama',
+            model = 'qwen3.8:latest',
           },
         },
         inline = {
           adapter = {
-            name = 'docker_model_runner',
-            model = 'qwen3-coder',
+            name = 'ollama',
+            model = 'qwen3.8:latest',
           },
         },
         background = {
           adapter = {
-            name = "docker_model_runner",
-            model = "qwen3-coder",
+            name = "ollama",
+            model = "qwen3.8:latest",
           },
           chat = {
             opts = {
@@ -104,6 +178,20 @@ return {
                     path = "interactions.background.builtin.chat_make_title",
                   },
                 },
+              },
+            },
+          },
+          gates = {
+            judge = {
+              adapter = {
+                name = "ollama",
+                model = "gpt-oss-safeguard:20b",
+              },
+              opts = {
+                system_prompt = function(default)
+                  return default
+                    .. '\n\nYour reply must be a JSON object with exactly two fields: "safe" (a boolean: true if the action is safe to run without asking the user, false if the user must approve it) and "reason" (a short string explaining the verdict). Always include both "safe" and "reason".'
+                end,
               },
             },
           },
@@ -133,25 +221,22 @@ return {
           opts = {
             show_presets = false,
           },
-          openai = function()
-            return require('codecompanion.adapters').extend('openai', {})
-          end,
-          copilot = function()
-            return require('codecompanion.adapters').extend('copilot', {
-              schema = {
-                model = {
-                  default = "claude-haiku-4.5",
-                }
-              }
-            })
-          end,
-          docker_model_runner = function()
-            return require('codecompanion.adapters').extend('openai_compatible', {
-              name = "docker_model_runner",
-              formatted_name = "Docker Model Runner",
+          -- openai = function()
+          --   return require('codecompanion.adapters').extend('openai', {})
+          -- end,
+          -- copilot = function()
+          --   return require('codecompanion.adapters').extend('copilot', {
+          --     schema = {
+          --       model = {
+          --         default = "claude-haiku-4.5",
+          --       }
+          --     }
+          --   })
+          -- end,
+          ollama = function()
+            return require('codecompanion.adapters').extend('ollama', {
               env = {
-                url = "http://localhost:12434/engines",
-                api_key = "docker", -- not checked by Model Runner, but a value is required
+                url = "http://localhost:11434",
               },
             })
           end,
@@ -174,14 +259,23 @@ return {
           ".claude/skills",
           "~/.claude/plugins/cache/orm-claude-dev-marketplace",
         },
+        ["claude-skills"] = {
+          description = "Skills in ~/.claude/skills",
+          skills = {
+            "chezmoi",
+            "oreilly-engineering",
+            "python-staff-engineer",
+            "session-context",
+          },
+        },
       },
       extensions = {
         history = {
           enabled = true,
           opts = {
             title_generation_opts = {
-              adapter = "docker_model_runner",
-              model = "qwen3-coder",
+              adapter = "ollama",
+              model = "qwen3.8:latest",
             },
           }
         },
@@ -189,7 +283,7 @@ return {
           callback = "mcphub.extensions.codecompanion",
           opts = {
             show_result_in_chat = true, -- Show mcp tool results in chat
-            make_vars = false,           -- Convert resources to #variables
+            make_vars = false,          -- Convert resources to #variables
             make_slash_commands = true, -- Add prompts as /slash commands
           }
         },

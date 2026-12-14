@@ -139,6 +139,7 @@ end
 -- CodeCompanion
 if utils.has_plugin('codecompanion.nvim') then
   vim.keymap.set({'n', 'v'}, '<leader>cc', ':CodeCompanionActions<CR>', { silent = true, desc = 'CodeCompanion actions' })
+  vim.keymap.set('n', '<leader>cr', ':CodeCompanionCodeReview<CR>', { silent = true, desc = 'CodeCompanion code review' })
 end
 
 -- DAP
