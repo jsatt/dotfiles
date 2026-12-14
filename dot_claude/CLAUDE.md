@@ -21,6 +21,8 @@
   (e.g. "go ahead and edit files for this task"), you may proceed within the
   scope I gave. That permission ends when the session ends and does not carry
   over to later sessions.
+- Standing exception: creating and updating files under ~/dev/sessions/ as
+  described by the session-context skill does not need approval.
 - Reading files, searching, and running read-only commands are always fine.
 - Do not run commands that modify files or state (formatters, codegen,
   installers, `git commit`, `git checkout`, `rm`, redirects like `>`) without approval.
@@ -52,3 +54,8 @@
   code blocks), wrap it in a four-backtick fence so the nesting renders correctly
 - Inline comments should be used sparingly and preferred only when a line or block of code is
   particularly complex or difficult to reason about.
+
+## Skills
+
+- At the start of every session, invoke session-context to check for existing
+  work before doing anything else, and keep it updated as work progresses.
