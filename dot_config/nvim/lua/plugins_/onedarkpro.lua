@@ -9,6 +9,7 @@ return {
       dark_green = theme.colors.dark_green.gui,
       dark_yellow = theme.colors.dark_yellow.gui,
       dark_red = theme.colors.dark_red.gui,
+      darker_grey = theme.colors.darker_grey.gui,
     }
     require('onedarkpro').setup(opts)
   end,
@@ -57,6 +58,8 @@ return {
 
       NeoTreeDirectoryIcon = { fg = '${blue}' },
       RenderMarkdownStrike = { strikethrough = true },
+
+      MCursor = { fg = '${darker_grey}', bg = '${green}' },
     },
   },
 }

@@ -13,11 +13,4 @@ return {
   'tpope/vim-eunuch',
   'AndrewRadev/linediff.vim',
   'will133/vim-dirdiff',
-  {
-    'mg979/vim-visual-multi',
-    branch = 'master',
-    init = function()
-      vim.g.VM_default_mappings = 0
-    end,
-  },
 }

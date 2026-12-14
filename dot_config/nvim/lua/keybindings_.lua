@@ -89,7 +89,6 @@ vim.keymap.set("n", "K", vim.lsp.buf.hover, { silent = true, desc = 'Show hover 
 vim.keymap.set('n', 'gd', function() utils.open_in('vsplit', vim.lsp.buf.definition) end, { silent = true, desc = 'Goto definition' })
 vim.keymap.set('n', 'gD', function() utils.open_in('tab', vim.lsp.buf.declaration) end, { silent = true, desc = 'Goto declaration' })
 vim.keymap.set('n', 'gi', function() utils.open_in('tab', vim.lsp.buf.implementation) end, { silent = true, desc = 'Goto implementation' })
-vim.keymap.set('n', 'gr', vim.lsp.buf.references, { silent = true, desc = 'Show references' })
 vim.keymap.set('n', 'gy', function() utils.open_in('tab', vim.lsp.buf.type_definition) end, { silent = true, desc = 'Goto type definition' })
 vim.keymap.set("n", "gs", vim.lsp.buf.signature_help, { silent = true, desc = 'Show signature' })
 vim.keymap.set({ 'n', 'v' }, '<leader>f', function() vim.lsp.buf.format({ async = true }) end, { silent = true, desc = 'Format' })

@@ -3,7 +3,7 @@ local utils = require('utils_')
 vim.api.nvim_create_autocmd('TextYankPost', {
   group = vim.api.nvim_create_augroup('highlight_yank', { clear = true }),
   callback = function()
-    vim.highlight.on_yank { higroup = 'HighlightedyankRegion', timeout = 500 }
+    vim.hl.hl_op { higroup = 'HighlightedyankRegion', timeout = 500 }
   end
 })
 vim.api.nvim_create_autocmd('BufWritePre', {

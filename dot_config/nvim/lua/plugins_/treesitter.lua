@@ -44,23 +44,9 @@ return {
       'nvim-treesitter/nvim-treesitter-textobjects',
       branch = 'main',
     },
-    'hiphish/rainbow-delimiters.nvim',
     {
-      'MeanderingProgrammer/treesitter-modules.nvim',
-      opts = {
-        ensure_installed = ensure_installed,
-        auto_install = true,
-        fold = {
-          enabled = true,
-        },
-        highlight = {
-          enabled = true,
-        },
-        indent = {
-          enabled = true,
-        },
-      },
-    }
+      url = 'https://gitlab.com/HiPhish/rainbow-delimiters.nvim.git',
+    },
   },
   lazy = false,
   branch = 'main',
@@ -83,6 +69,7 @@ return {
         end
 
         vim.treesitter.start(args.buf, lang)
+        vim.wo.foldmethod = 'expr'
         vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
         vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
       end,
