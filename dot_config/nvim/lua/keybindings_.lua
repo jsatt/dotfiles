@@ -142,6 +142,21 @@ if utils.has_plugin('codecompanion.nvim') then
   vim.keymap.set('n', '<leader>cr', ':CodeCompanionCodeReview<CR>', { silent = true, desc = 'CodeCompanion code review' })
 end
 
+-- dotmd (notes)
+if utils.has_plugin('dotmd.nvim') then
+  vim.keymap.set('n', '<leader>nc', function() require('dotmd').create_note() end, { desc = 'dotmd: new note' })
+  vim.keymap.set('n', '<leader>nt', function() require('dotmd').create_todo_today() end, { desc = 'dotmd: todo for today' })
+  vim.keymap.set('n', '<leader>nj', function() require('dotmd').create_journal() end, { desc = 'dotmd: new journal' })
+  vim.keymap.set('n', '<leader>ni', function() require('dotmd').inbox() end, { desc = 'dotmd: inbox' })
+  vim.keymap.set('n', '<leader>no', function() require('dotmd').open({ pluralise_query = true }) end, { desc = 'dotmd: open' })
+  vim.keymap.set('n', '<leader>nn', function() require('dotmd').navigate('next') end, { desc = 'dotmd: next todo' })
+  vim.keymap.set('n', '<leader>np', function() require('dotmd').navigate('previous') end, { desc = 'dotmd: previous todo' })
+  vim.keymap.set('n', '<leader>nf', function() require('dotmd').pick({ type = 'notes' }) end, { desc = 'dotmd: find notes' })
+  vim.keymap.set('n', '<leader>ng', function() require('dotmd').pick({ type = 'notes', grep = true }) end, { desc = 'dotmd: grep notes' })
+  vim.keymap.set('n', '<leader>nF', function() require('dotmd').pick() end, { desc = 'dotmd: find everything' })
+  vim.keymap.set('n', '<leader>nG', function() require('dotmd').pick({ grep = true }) end, { desc = 'dotmd: grep everything' })
+end
+
 -- DAP
 if utils.has_plugin('nvim-dap') then
   vim.keymap.set('n', '<leader>dd', function() require('dap').disconnect() end, { silent = true, desc = 'Disconnect DAP' })
