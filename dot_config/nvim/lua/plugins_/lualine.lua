@@ -38,6 +38,16 @@ local function search_count()
   end
 end
 
+local function multicursor_count()
+  local ns_id = vim.api.nvim_create_namespace("nvim.multicursor")
+  local cursors = vim.api.nvim_buf_get_extmarks(0, ns_id, 0, -1, {})
+  if #cursors > 0 then
+    return "󱍵 " .. (#cursors + 1)
+  else
+    return ""
+  end
+end
+
 local function session_name()
   local session = package.loaded['possession.session']
   return session and session.get_session_name() or ''
@@ -126,6 +136,7 @@ return {
       },
       lualine_z = {
         search_count,
+        multicursor_count,
         show_macro_recording,
       },
     },
