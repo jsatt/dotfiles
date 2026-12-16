@@ -63,8 +63,6 @@ return {
         -- },
         chat = {
           show_header_separator = true,
-          -- show_settings = true,
-          -- start_in_insert_mode = false,
           input = {
             layout = "split",
             height = 8,

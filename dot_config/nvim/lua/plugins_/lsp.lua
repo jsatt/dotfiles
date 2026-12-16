@@ -5,7 +5,7 @@ local lsp_configs = {
     return {
       filetypes = vim.list_extend(
         vim.deepcopy(vim.lsp.config.codebook.filetypes),
-        { 'comment', 'codecompanion_chat_input' }
+        { 'comment' }
       ),
     }
   end,
