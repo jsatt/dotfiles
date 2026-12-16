@@ -22,7 +22,10 @@ local lsp_configs = {
   graphql = {},
   html = {},
   jsonls = {},
-  -- marksman = {},
+  marksman = {
+    -- the .NET build aborts without libicu; run without ICU globalization instead
+    cmd_env = { DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = "1" },
+  },
   -- pylsp = {
   --   on_attach = function(client, bufnr)
   --     client.server_capabilities.rename = false
@@ -284,6 +287,9 @@ return {
       end
     end)
     for server, srv_opts in pairs(lsp_configs) do
+      if type(srv_opts) == 'function' then
+        srv_opts = srv_opts()
+      end
       vim.lsp.config(server, srv_opts)
     end
 
