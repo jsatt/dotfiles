@@ -1,9 +1,18 @@
 local lsp_configs = {
   bashls = {},
-  cspell_ls = {
-    cmd = { "cspell-lsp", "--stdio" },
-    filetypes = { 'text', 'comment', 'markdown', 'gitcommit', 'codecompanion_chat_input'},
-  },
+  -- a function is evaluated lazily in config(), once lspconfig's defaults are resolvable
+  codebook = function()
+    return {
+      filetypes = vim.list_extend(
+        vim.deepcopy(vim.lsp.config.codebook.filetypes),
+        { 'comment', 'codecompanion_chat_input' }
+      ),
+    }
+  end,
+  -- cspell_ls = {
+  --   cmd = { "cspell-lsp", "--stdio" },
+  --   filetypes = { 'text', 'comment', 'markdown', 'gitcommit', 'codecompanion_chat_input'},
+  -- },
   cssls = {},
   dockerls = {},
   docker_compose_language_service = {},

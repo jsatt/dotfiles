@@ -36,11 +36,14 @@
     gpgsign = true
 
 [merge]
-    tool = nvim-codediff
+    tool = nvim-diffbandit
     conflictstyle = zdiff3
 
 [mergetool "nvim-codediff"]
 	cmd = nvim \"$MERGED\" -c \"CodeDiff merge \\\"$MERGED\\\"\"
+
+[mergetool "nvim-diffbandit"]
+	cmd = nvim \"$MERGED\" -c \"DiffBandit merge\"
 
 [alias]
     br = branch
@@ -79,10 +82,13 @@
     colorMoved = default
     renames = true
     mnemonicPrefix = true
-    tool = nvim-codediff
+    tool = nvim-diffbandit
 
 [difftool "nvim-codediff"]
 	cmd = nvim \"$LOCAL\" \"$REMOTE\" +\"CodeDiff file $LOCAL $REMOTE\"
+
+[difftool "nvim-diffbandit"]
+	cmd = nvim -c \"DiffBandit diff \\\"$LOCAL\\\" \\\"$REMOTE\\\"\"
 
 [rerere]
     enabled = true

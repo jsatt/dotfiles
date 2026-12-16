@@ -8,6 +8,7 @@ return {
     },
     history = {
       view_mode = 'tree',
+      position = 'left',
     },
   },
 }

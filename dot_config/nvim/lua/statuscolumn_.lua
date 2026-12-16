@@ -45,6 +45,11 @@ function M.column()
     return ''
   end
 
+  -- diffbandit draws its own number panes and connectors
+  if vim.wo[win].winhighlight:find('DiffBandit', 1, true) then
+    return ''
+  end
+
   local sign, git_sign
   for _, s in ipairs(M.get_signs()) do
     if s.name:find("GitSign") then
