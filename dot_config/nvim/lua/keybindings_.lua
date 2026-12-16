@@ -157,6 +157,12 @@ if utils.has_plugin('dotmd.nvim') then
   vim.keymap.set('n', '<leader>nG', function() require('dotmd').pick({ grep = true }) end, { desc = 'dotmd: grep everything' })
 end
 
+-- CdProject
+if utils.has_plugin('cd-project') then
+  vim.keymap.set('n', '<leader>cd', ':CdProject<CR>', { silent = true, desc = 'CdProject' })
+  vim.keymap.set('n', '<leader>cds', ':CdProjectScan<CR>', { silent = true, desc = 'CdProject scan cwd' })
+end
+
 -- DAP
 if utils.has_plugin('nvim-dap') then
   vim.keymap.set('n', '<leader>dd', function() require('dap').disconnect() end, { silent = true, desc = 'Disconnect DAP' })
