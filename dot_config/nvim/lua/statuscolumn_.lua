@@ -5,6 +5,8 @@ _G.Status = M
 local exclude_filetypes = {
   'aerial',
   'neo-tree',
+  'codecompanion',
+  'codecompanion_chat_input',
 }
 
 ---@return {name:string, text:string, texthl:string}[]
@@ -39,9 +41,12 @@ function M.get_gitsign(git_sign)
 end
 
 function M.column()
-  local buf = vim.api.nvim_win_get_buf(vim.g.statusline_winid)
+  local win = vim.g.statusline_winid
+  local buf = vim.api.nvim_win_get_buf(win)
   local ft = vim.api.nvim_get_option_value('filetype', {buf = buf})
   if vim.list_contains(exclude_filetypes, ft) then
+    vim.wo[win].number = false
+    vim.wo[win].statuscolumn = ''
     return ''
   end
 
