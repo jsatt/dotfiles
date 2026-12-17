@@ -26,9 +26,6 @@ require('lazy').setup({
   spec = {
     { import = 'plugins_' },
   },
-  diff = {
-    cmd = 'diffview.nvim',
-  },
   ui = {
     border = winborder,
   },
