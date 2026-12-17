@@ -55,7 +55,6 @@ return {
   --   require("plugins_.utils.codecompanion.fidget-spinner"):init()
   -- end,
   config = function()
-    require('plugins_.utils.codecompanion.mcphub-shim').setup() -- compat for mcphub tools on codecompanion v20
     require('codecompanion').setup({
       display = {
         -- diff = {
