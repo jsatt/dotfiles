@@ -51,9 +51,9 @@ return {
     --   end,
     -- }
   },
-  -- init = function()
-  --   require("plugins_.utils.codecompanion.fidget-spinner"):init()
-  -- end,
+  init = function()
+    require("plugins_.utils.codecompanion.fidget-spinner"):init()
+  end,
   config = function()
     require('codecompanion').setup({
       display = {
