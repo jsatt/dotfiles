@@ -5,9 +5,9 @@ return {
   opts = {
     root_dir = '~/notes',
     picker = 'telescope',
-    default_split = 'none',
+    default_split = 'vertical',
     rollover_todo = {
-      enabled = true, -- carry unchecked todos under "## Tasks" forward to today's file
+      enabled = true,
     },
   },
 }
