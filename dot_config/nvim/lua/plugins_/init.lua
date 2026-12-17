@@ -8,7 +8,6 @@ return {
   'taybart/b64.nvim',
 
   -- VimScript
-  'honza/vim-snippets', -- snippet pack
   -- 'tpope/vim-fugitive',
   'tpope/vim-eunuch',
   'AndrewRadev/linediff.vim',
