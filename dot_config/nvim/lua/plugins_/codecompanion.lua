@@ -86,10 +86,7 @@ return {
             },
           },
           sessions = {
-            enabled = true,
-            autosave = true,
-            continuous_save = true,
-            save_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "codecompanion", "sessions"),
+            enabled = false,
           },
           opts = {
             context_management = {
