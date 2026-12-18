@@ -13,6 +13,14 @@ return {
         ["vim.lsp.util.stylize_markdown"] = true,
       },
     },
+    routes = {
+      -- nvim-window-picker prints its prompt while blocking on a keypress;
+      -- show it in a centered popup instead of a timed notification
+      {
+        view = "confirm",
+        filter = { event = "msg_show", kind = "lua_print", find = "Pick window" },
+      },
+    },
     -- you can enable a preset for easier configuration
     presets = {
       bottom_search = false,        -- use a classic bottom cmdline for search

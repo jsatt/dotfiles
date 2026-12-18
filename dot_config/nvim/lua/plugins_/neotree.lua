@@ -8,18 +8,19 @@ return {
     "MunifTanjim/nui.nvim",
     {
       's1n7ax/nvim-window-picker',
-      tag = "v1.5",
+      name = 'window-picker',
+      version = '2.*',
       opts = {
-        autoselect_one = true,
-        include_current = false,
+        hint = 'floating-big-letter',
         selection_chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
         filter_rules = {
+          autoselect_one = true,
+          include_current_win = false,
           bo = {
             filetype = { 'neo-tree', "neo-tree-popup", "notify" },
             buftype = { 'terminal', "quickfix" },
           },
         },
-        other_win_hl_color = '#e35e4f',
       },
     }
   },
