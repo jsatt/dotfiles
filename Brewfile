@@ -14,8 +14,6 @@ brew "jq"
 brew "kubernetes-cli"
 # Polyglot runtime manager (asdf rust clone)
 brew "mise"
-# Tail multiple Kubernetes pods & their containers
-brew "stern"
 # Terminal multiplexer
 brew "tmux"
 # Internet file retriever

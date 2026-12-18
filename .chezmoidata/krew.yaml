@@ -1,0 +1,6 @@
+krew:
+  plugins:
+    - ctx
+    - ctx-diff
+    - ns
+    - stern

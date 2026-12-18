@@ -1,0 +1,19 @@
+#!/bin/bash
+# krew plugins, declared in .chezmoidata/krew.yaml
+# Re-runs when the plugin list below changes.
+set -euo pipefail
+
+export PATH="$HOME/bin:$PATH"
+export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+
+if ! command -v kubectl-krew >/dev/null 2>&1; then
+    echo "kubectl-krew not found; skipping krew plugins" >&2
+    exit 0
+fi
+
+installed="$(kubectl-krew list 2>/dev/null || true)"
+{{ range .krew.plugins }}
+if ! grep -qx {{ . | quote }} <<<"$installed"; then
+    kubectl-krew install {{ . | quote }}
+fi
+{{ end }}
