@@ -8,6 +8,11 @@
 {{- end -}}
 {{- $nvimOS := dict "linux" "linux" "darwin" "macos" -}}
 {{- $nvimArch := dict "amd64" "x86_64" "arm64" "arm64" -}}
+{{- /* per-user font dir: scanned automatically by the OS */ -}}
+{{- $fontDir := ".local/share/fonts" -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $fontDir = "Library/Fonts" -}}
+{{- end -}}
 
 [".oh-my-zsh"]
     type = "git-repo"
@@ -29,6 +34,13 @@
     type = "git-repo"
     url = "https://github.com/tmux-plugins/tpm"
     refreshPeriod = "168h"
+
+["{{ $fontDir }}/AnonymicePro"]
+    type = "archive"
+    url = {{ gitHubLatestReleaseAssetURL "ryanoasis/nerd-fonts" "AnonymousPro.tar.xz" | quote }}
+    include = ["*NerdFont-*.ttf", "*NerdFontMono-*.ttf"]
+    exact = true
+    refreshPeriod = "720h"
 
 
 ["bin/nvim_"]
