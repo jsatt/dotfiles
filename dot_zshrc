@@ -17,6 +17,9 @@ PYTHON_VENV_NAME=".venv"
 PYTHON_AUTO_VRUN="true"
 PYTHON_AUTO_VRUN_RECURSIVE="true"
 
+# nvm plugin: defer loading nvm until nvm/node/npm/npx/etc. is first used
+zstyle ':omz:plugins:nvm' lazy yes
+
 plugins=(
     #autoenv
     aws
@@ -32,6 +35,7 @@ plugins=(
     helm
     history-substring-search
     kubectl
+    nvm
     npm
     pip
     poetry
@@ -86,10 +90,6 @@ compinit
 # https://github.com/ohmyzsh/ohmyzsh/issues/10156#issuecomment-912399945
 autoload +X -Uz _git && _git &>/dev/null
 functions[_git-stash]=${functions[_git-stash]//\\_git-notes /}
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 if [ -f $HOME/.api_keys ]; then
     source $HOME/.api_keys
