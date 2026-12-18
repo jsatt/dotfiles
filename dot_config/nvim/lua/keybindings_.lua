@@ -145,7 +145,8 @@ end
 -- dotmd (notes)
 if utils.has_plugin('dotmd.nvim') then
   vim.keymap.set('n', '<leader>nc', function() require('dotmd').create_note() end, { desc = 'dotmd: new note' })
-  vim.keymap.set('n', '<leader>nt', function() require('dotmd').create_todo_today() end, { desc = 'dotmd: todo for today' })
+  vim.keymap.set('n', '<leader>nt', function() require('dotmd').create_todo_today({ split = 'float' }) end, { desc = 'dotmd: todo for today' })
+  vim.keymap.set('n', '<leader>nT', function() require('dotmd').create_todo_today() end, { desc = 'dotmd: todo for today' })
   vim.keymap.set('n', '<leader>nj', function() require('dotmd').create_journal() end, { desc = 'dotmd: new journal' })
   vim.keymap.set('n', '<leader>ni', function() require('dotmd').inbox() end, { desc = 'dotmd: inbox' })
   vim.keymap.set('n', '<leader>no', function() require('dotmd').open({ pluralise_query = true }) end, { desc = 'dotmd: open' })
