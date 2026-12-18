@@ -1,5 +1,7 @@
 # Search tool like grep, but optimized for programmers
 brew "ack"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool
