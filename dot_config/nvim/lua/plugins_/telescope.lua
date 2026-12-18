@@ -5,9 +5,10 @@ return {
   'nvim-telescope/telescope.nvim',
   dependencies = {
     'nvim-lua/plenary.nvim',
-    'xiyaowong/telescope-emoji.nvim',
+    { 'allaman/emoji.nvim', opts = {} },
     'nvim-telescope/telescope-dap.nvim',
     'debugloop/telescope-undo.nvim',
+    'nvim-telescope/telescope-ui-select.nvim',
     {
       'isak102/telescope-git-file-history.nvim',
       dependencies = { "tpope/vim-fugitive" },
@@ -118,10 +119,15 @@ return {
             preview_height = 0.8,
           },
         },
+        ["ui-select"] = {
+          require('telescope.themes').get_dropdown(),
+        },
       },
     })
     telescope.load_extension('undo')
     telescope.load_extension('git_file_history')
+    telescope.load_extension('ui-select')
+    telescope.load_extension('emoji')
     utils.prepare_module('aerial', function() telescope.load_extension('aerial') end)
     utils.prepare_module('telescope._extensions.dap', function() telescope.load_extension('dap') end)
     utils.prepare_module('notify', function() telescope.load_extension('notify') end)
