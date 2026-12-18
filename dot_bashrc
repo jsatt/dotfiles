@@ -101,12 +101,5 @@ fi
 bind '"\e[A": history-search-backward'
 bind '"\e[B": history-search-forward'
 
-#virtualenvwrapper
-if [ `which virtualenvwrapper.sh` ]; then
-    export WORKON_HOME=$HOME/.virtualenvs
-    source `which virtualenvwrapper.sh`
-    export PIP_RESPECT_VIRTUALENV=true
-fi
-
 # autoenv
 source $HOME/.autoenv/activate.sh

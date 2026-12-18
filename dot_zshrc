@@ -12,6 +12,11 @@ fpath=(~/.zsh_plugins $fpath)
 CASE_SENSITIVE="true"
 DISABLE_UNTRACKED_FILES_DIRTY="true"
 
+# python plugin: auto-activate ./.venv (searching parents up to $HOME)
+PYTHON_VENV_NAME=".venv"
+PYTHON_AUTO_VRUN="true"
+PYTHON_AUTO_VRUN_RECURSIVE="true"
+
 plugins=(
     #autoenv
     aws
@@ -33,7 +38,6 @@ plugins=(
     python
     sudo
     uv
-    virtualenvwrapper
 
     zshmarks
     zsh-syntax-highlighting
@@ -82,8 +86,6 @@ compinit
 # https://github.com/ohmyzsh/ohmyzsh/issues/10156#issuecomment-912399945
 autoload +X -Uz _git && _git &>/dev/null
 functions[_git-stash]=${functions[_git-stash]//\\_git-notes /}
-
-export VIRTUALENVWRAPPER_PYTHON=$(which python3)
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
