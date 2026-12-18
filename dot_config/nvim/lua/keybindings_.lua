@@ -163,34 +163,6 @@ if utils.has_plugin('cd-project') then
   vim.keymap.set('n', '<leader>cds', ':CdProjectScan<CR>', { silent = true, desc = 'CdProject scan cwd' })
 end
 
--- DAP
-if utils.has_plugin('nvim-dap') then
-  vim.keymap.set('n', '<leader>dd', function() require('dap').disconnect() end, { silent = true, desc = 'Disconnect DAP' })
-  vim.keymap.set('n', '<leader>dc', function() require('dap').continue() end, { silent = true, desc = 'DAP - Continue' })
-  vim.keymap.set('n', '<leader>dn', function() require('dap').step_over() end, { silent = true, desc = 'DAP - Step over' })
-  vim.keymap.set('n', '<leader>ds', function() require('dap').step_into() end, { silent = true, desc = 'DAP - Step into' })
-  vim.keymap.set('n', '<leader>du', function() require('dap').step_out() end, { silent = true, desc = 'DAP - Step out' })
-  vim.keymap.set('n', '<leader>db', function() require('dap').toggle_breakpoint() end, { silent = true, desc = 'DAP - toggle_breakpoint' })
-  vim.keymap.set('n', '<leader>dB', function() require('dap').set_breakpoint(vim.fn.input("Breakpoint condition: ")) end, { silent = true, desc = 'DAP - Set conditional breakpoint' })
-  vim.keymap.set('n', '<leader>dl', function() require('dap').set_breakpoint(nil, nil, vim.fn.input("Log point message: ")) end, { silent = true, desc = 'DAP - Set log point' })
-  vim.keymap.set('n', '<leader>dr', function() require('dap').repl.open() end, { silent = true, desc = 'DAP - Open REPL' })
-
-  if utils.has_plugin('nvim-dap-ui') then
-    vim.keymap.set('n', '<leader>di', function() require('dapui').toggle() end, { silent = true, desc = 'DAP - Open UI' })
-    vim.keymap.set('n', '<leader>de', function() require('dapui').eval() end, { silent = true, desc = 'DAP - Evaluate' })
-    vim.keymap.set('n', '<leader>dhs', function() require('dapui').float_element('scopes') end, { silent = true, desc = 'Show DAP scopes' })
-    vim.keymap.set('n', '<leader>dhf', function() require('dapui').float_element('stacks') end, { silent = true, desc = 'Show DAP stacks' })
-    vim.keymap.set('n', '<leader>dhw', function() require('dapui').float_element('watched') end, { silent = true, desc = 'Show DAP watches' })
-    vim.keymap.set('n', '<leader>dht', function() require('dapui').float_element('threads') end, { silent = true, desc = 'Show DAP threads' })
-  end
-
-  -- telescope-dap
-  vim.keymap.set('n', '<leader>dcc', '<cmd>lua require"telescope".extensions.dap.commands{}<CR>', { silent = true, desc = 'Find DAP commands' })
-  vim.keymap.set('n', '<leader>dco', '<cmd>lua require"telescope".extensions.dap.configurations{}<CR>', { silent = true, desc = 'Find DAP configurations' })
-  vim.keymap.set('n', '<leader>dv', '<cmd>lua require"telescope".extensions.dap.variables{}<CR>', { silent = true, desc = 'Find DAP variables' })
-  vim.keymap.set('n', '<leader>df', '<cmd>lua require"telescope".extensions.dap.frames{}<CR>', { silent = true, desc = 'Find DAP frames' })
-end
-
 -- Diff navigation
 if vim.opt.diff:get() then
   vim.keymap.set('n', '<leader>n', ']c', { desc = 'Goto next diff conflict' })

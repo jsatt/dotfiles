@@ -134,8 +134,6 @@ local mason_install = {
   -- ai
   'claude-agent-acp',
   'codex-acp',
-  -- dap
-  'bash-debug-adapter',
   -- formatter
   'prettierd',
   'remark-cli',

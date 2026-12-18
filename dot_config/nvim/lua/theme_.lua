@@ -145,43 +145,6 @@ M.signs = {
       statuscolumn_text = M.icons.vertical_border_dashed
     },
   },
-  dap = {
-    breakpoint = {
-      name = 'DapBreakpoint',
-      text = '•',
-      hl = 'DiagnosticError',
-      numhl = '',
-      linehl = ''
-    },
-    cond_breakpoint = {
-      name = 'DapBreakpointCondition',
-      text = '•',
-      hl = 'DiagnosticWarn',
-      numhl = '',
-      linehl = ''
-    },
-    log_point = {
-      name = 'DapLogPoint',
-      text = '❏',
-      hl = 'DiagnosticHint',
-      numhl = '',
-      linehl = ''
-    },
-    stopped = {
-      name = 'DapStopped',
-      text = '󰏤',
-      hl = 'DiagnosticError',
-      numhl = '',
-      linehl = 'debugPC'
-    },
-    rejected = {
-      name = 'DapBreakpoint',
-      text = '🅧',
-      hl = 'DiagnosticError',
-      numhl = '',
-      linehl = ''
-    },
-  },
 }
 
 

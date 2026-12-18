@@ -196,17 +196,6 @@ return {
           'aerial',
         }
       },
-      {
-        winbar = { lualine_b = { { 'filename', file_status = false } } },
-        filetypes = {
-          'dap-repl',
-          'dapui_console',
-          'dapui_watches',
-          'dapui_stacks',
-          'dapui_breakpoints',
-          'dapui_scopes',
-        }
-      },
     },
   }
 }

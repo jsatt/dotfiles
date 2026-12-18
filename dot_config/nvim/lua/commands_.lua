@@ -27,14 +27,6 @@ vim.api.nvim_create_autocmd('BufWritePost', { -- auto-apply files managed by che
   command = '!chezmoi apply --source-path "%"',
 })
 
-vim.api.nvim_create_autocmd('FileType', { -- add completion in DAP Repl
-  group = vim.api.nvim_create_augroup('dap', { clear = true }),
-  pattern = 'dap-repl',
-  callback = function()
-    require('dap.ext.autocompl').attach()
-  end,
-})
-
 local function delete_inactive_bufs()
   local tablist = {}
   for i = 1, vim.fn.tabpagenr('$') do

@@ -6,7 +6,6 @@ return {
   dependencies = {
     'nvim-lua/plenary.nvim',
     { 'allaman/emoji.nvim', opts = {} },
-    'nvim-telescope/telescope-dap.nvim',
     'debugloop/telescope-undo.nvim',
     'nvim-telescope/telescope-ui-select.nvim',
     {
@@ -129,7 +128,6 @@ return {
     telescope.load_extension('ui-select')
     telescope.load_extension('emoji')
     utils.prepare_module('aerial', function() telescope.load_extension('aerial') end)
-    utils.prepare_module('telescope._extensions.dap', function() telescope.load_extension('dap') end)
     utils.prepare_module('notify', function() telescope.load_extension('notify') end)
     utils.prepare_module('possession', function() telescope.load_extension('possession') end)
     utils.prepare_module('fidget', function() telescope.load_extension('fidget') end)
