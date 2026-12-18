@@ -3,10 +3,10 @@ local theme = require('theme_')
 vim.diagnostic.config {
   signs = {
     text = {
-      [vim.diagnostic.severity.ERROR] = theme.signs.diagnostics.error.statuscolumn_text,
-      [vim.diagnostic.severity.WARN] = theme.signs.diagnostics.warn.statuscolumn_text,
-      [vim.diagnostic.severity.INFO] = theme.signs.diagnostics.info.statuscolumn_text,
-      [vim.diagnostic.severity.HINT] = theme.signs.diagnostics.hint.statuscolumn_text,
+      [vim.diagnostic.severity.ERROR] = theme.icons.vertical_border,
+      [vim.diagnostic.severity.WARN] = theme.icons.vertical_border,
+      [vim.diagnostic.severity.INFO] = theme.icons.vertical_border,
+      [vim.diagnostic.severity.HINT] = theme.icons.vertical_border,
     },
     texthl = {
       [vim.diagnostic.severity.ERROR] = theme.signs.diagnostics.error.statuscolumn_hl,
