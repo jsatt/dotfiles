@@ -19,8 +19,7 @@ return {
         checked = { icon = '󰗡' },
         unchecked = { icon = '󰄰' },
         custom = {
-          todo = {},
-          in_progress = { raw = '[/]', rendered = '󱎖', highlight = 'RenderMarkdownTodo' },
+          todo = { raw = '[/]', rendered = '󱎖', highlight = 'RenderMarkdownTodo' },
           strike = { raw = '[-]', rendered = '󱃓', highlight = 'RenderMarkdownError', scope_highlight = 'RenderMarkdownStrike' },
         },
       },
