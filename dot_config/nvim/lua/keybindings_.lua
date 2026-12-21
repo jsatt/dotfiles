@@ -11,6 +11,7 @@ vim.keymap.set('n', '<leader>hc', ':Coverage<CR>', { silent = true, desc = 'Show
 vim.keymap.set('n', '<leader>hcc', ':CoverageClear<CR>', { silent = true, desc = 'Clear test coverage' })
 vim.keymap.set('n', '<leader>/', ':let @/ = ""<CR>', { silent = true, desc = 'Clear search' })
 vim.keymap.set('n', '<leader>gb', ':Gitsigns blame<CR>', { silent = true, desc = 'Toggle Git Blame' })
+vim.keymap.set('n', '<leader>db', ':DiffBandit<CR>', { silent = true, desc = 'DiffBandit' })
 
 vim.keymap.set('n', '<C-c>', '<C-a>') -- remap increment to avoid clash with screen/tmux
 if utils.has_plugin('dial.nvim') then
