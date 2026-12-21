@@ -26,7 +26,6 @@ alias cm='chezmoi'
 alias cmedit='chezmoi edit --apply'
 alias cmgit='chezmoi git'
 
-
 kubegetpod(){
     kubectl get pods -l "$1" -o jsonpath='{.items[0].metadata.name}'
 }

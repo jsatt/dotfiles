@@ -1,0 +1,13 @@
+#!/bin/bash
+# pip --user packages, declared in .chezmoidata/pip.yaml
+# Installs missing packages and upgrades existing ones, in list order.
+# Re-runs when the package list below changes.
+set -euo pipefail
+
+if ! command -v pip3 >/dev/null 2>&1; then
+    echo "pip3 not found; skipping pip packages" >&2
+    exit 0
+fi
+{{ range .pip.packages }}
+pip3 install --user --upgrade {{ . | quote }}
+{{- end }}

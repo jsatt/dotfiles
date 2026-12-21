@@ -1,0 +1,13 @@
+# pip --user packages, installed by run_onchange_after_install-pip-packages.sh.tmpl.
+# Order matters: packages install one at a time, top to bottom.
+pip:
+  packages:
+    - neovim
+    - markitdown
+    - uv
+    # ORM dev
+    # the keyring backend must come before orm-cli so the private index
+    # (see ~/.config/pip/pip.conf) can authenticate
+    - keyrings.google-artifactregistry-auth
+    - orm-cli
+    - nltk
