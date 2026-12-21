@@ -100,6 +100,3 @@ fi
 # enable up and down to search history based on text already typed
 bind '"\e[A": history-search-backward'
 bind '"\e[B": history-search-forward'
-
-# autoenv
-source $HOME/.autoenv/activate.sh
