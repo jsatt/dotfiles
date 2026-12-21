@@ -1,0 +1,13 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Installs packages from Brewfile. Re-runs when the Brewfile changes.
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+set -euo pipefail
+
+if ! command -v brew >/dev/null 2>&1; then
+    echo "brew not found; skipping brew bundle" >&2
+    exit 0
+fi
+
+brew bundle --file {{ joinPath .chezmoi.sourceDir "Brewfile" | quote }}
+{{- end }}

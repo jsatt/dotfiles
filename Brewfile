@@ -24,3 +24,5 @@ brew "wget"
 cask "gcloud-cli"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
+# Fast, feature-rich, GPU-accelerated terminal emulator
+cask "ghostty"
