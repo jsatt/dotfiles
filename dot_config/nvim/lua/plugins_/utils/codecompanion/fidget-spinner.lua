@@ -11,6 +11,7 @@ function M:init()
     callback = function(request)
       local handle = M:create_progress_handle(request)
       M:store_progress_handle(request.data.id, handle)
+      M:emit_progress(request, "running")
     end,
   })
 
@@ -23,7 +24,22 @@ function M:init()
         M:report_exit_status(handle, request)
         handle:finish()
       end
+      local status = request.data.status == "success" and "success"
+        or request.data.status == "error" and "failed"
+        or "cancel"
+      M:emit_progress(request, status)
     end,
+  })
+end
+
+function M:emit_progress(request, status)
+  vim.api.nvim_echo({ { "Requesting assistance" } }, false, {
+    id = "codecompanion.request." .. tostring(request.data.id),
+    kind = "progress",
+    source = "codecompanion",
+    title = "CodeCompanion",
+    status = status,
+    percent = status == "running" and nil or 100,
   })
 end
 
