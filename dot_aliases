@@ -19,16 +19,13 @@ alias lrt='ls -1Fcrt'
 alias grep='grep --color -nIE --exclude-dir=htmlcov --exclude-dir=.hg --exclude-dir=.git'
 
 alias rscp='rsync --progress -r --rsh=ssh'
-alias fixscreen='rm -r ~/.local/share/kscreen'
 
 alias serve='python3 -m http.server'
-alias clear_dns='sudo systemd-resolve --flush-cache'
 
 alias cm='chezmoi'
 alias cmedit='chezmoi edit --apply'
 alias cmgit='chezmoi git'
 
-alias fix_docker_socket='sudo chmod g+w /var/run/docker.sock'
 
 kubegetpod(){
     kubectl get pods -l "$1" -o jsonpath='{.items[0].metadata.name}'
