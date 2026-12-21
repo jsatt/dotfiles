@@ -30,13 +30,14 @@ plugins=(
     encode64
     extract
     gcloud
+    gh
     gitfast
     golang
     helm
     history-substring-search
     kubectl
-    nvm
     npm
+    nvm
     pip
     poetry
     python
@@ -45,6 +46,11 @@ plugins=(
 
     zshmarks
     zsh-syntax-highlighting
+
+    {{- if eq .chezmoi.os "darwin" }}
+    brew
+    mise
+    {{ end -}}
 )
 
 source $ZSH/oh-my-zsh.sh
