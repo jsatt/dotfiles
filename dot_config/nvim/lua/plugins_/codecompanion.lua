@@ -53,6 +53,7 @@ return {
   },
   init = function()
     require("plugins_.utils.codecompanion.fidget-spinner"):init()
+    require("plugins_.utils.codecompanion.usage").init()
   end,
   config = function()
     require('codecompanion').setup({

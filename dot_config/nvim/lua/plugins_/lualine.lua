@@ -66,6 +66,8 @@ local function show_macro_recording()
   end
 end
 
+local codecompanion = require('plugins_.utils.codecompanion.lualine')
+
 return {
   'nvim-lualine/lualine.nvim',
   dependencies = {
@@ -191,10 +193,32 @@ return {
       'neo-tree',
       'quickfix',
       {
-        winbar = { lualine_b = { { 'filetype' } } },
         filetypes = {
           'aerial',
-        }
+        },
+        winbar = { lualine_b = { { 'filetype' } } },
+      },
+      {
+        filetypes = {
+          'codecompanion',
+        },
+        winbar = {
+          lualine_b = {
+            buffer_number,
+            { 'filename', path = 1, symbols = { readonly = '' } },
+          },
+          lualine_x = { codecompanion.tokens, codecompanion.context, codecompanion.cost },
+          lualine_y = { 'encoding', 'fileformat' },
+        },
+      },
+      {
+        filetypes = {
+          'codecompanion_chat_input',
+        },
+        winbar = {
+          lualine_b = { codecompanion.adapter },
+          lualine_y = { codecompanion.cycles },
+        },
       },
     },
   }
