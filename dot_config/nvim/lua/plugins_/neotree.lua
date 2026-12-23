@@ -12,6 +12,7 @@ return {
       version = '2.*',
       opts = {
         hint = 'floating-big-letter',
+        show_prompt = false,
         selection_chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
         filter_rules = {
           autoselect_one = true,
