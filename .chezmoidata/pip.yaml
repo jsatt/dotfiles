@@ -5,6 +5,7 @@ pip:
     - neovim
     - markitdown
     - uv
+    - mcp-server-git
     # ORM dev
     # the keyring backend must come before orm-cli so the private index
     # (see ~/.config/pip/pip.conf) can authenticate

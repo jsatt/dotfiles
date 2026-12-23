@@ -76,7 +76,7 @@ return {
         chat = {
           adapter = {
             name = "claude_code",
-            model = "sonnet",
+            model = "opus",
           },
           keymaps = {
             send = {
